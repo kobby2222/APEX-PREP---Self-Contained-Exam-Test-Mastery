@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX PREP | Zero-Waste SAT, PSAT, SOL & Test Mastery</title>
+    <style>
+        /* =====================================================================
+           1. DESIGN TOKENS & THEME VARIABLES (100% SELF-CONTAINED, ZERO CDNS)
+           ===================================================================== */
+        :root {
+            --bg-app: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --bg-input: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --accent-soft: rgba(79, 70, 229, 0.1);
+            --violet: #7c3aed;
+            --emerald: #059669;
+            --emerald-soft: rgba(5, 150, 105, 0.12);
+            --amber: #d97706;
+            --amber-soft: rgba(217, 119, 6, 0.12);
+            --rose: #e11d48;
+            --rose-soft: rgba(225, 29, 72, 0.12);
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        html.dark {
+            --bg-app: #060913;
+            --bg-surface: #0f172a;
+            --bg-subtle: #1e293b;
+            --bg-input: #090e1c;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --border-strong: #334155;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --accent-soft: rgba(99, 102, 241, 0.15);
+            --violet: #8b5cf6;
+            --emerald: #10b981;
+            --emerald-soft: rgba(16, 185, 129, 0.15);
+            --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.15);
+            --rose: #f43f5e;
+            --rose-soft: rgba(244, 63, 94, 0.15);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 14px 30px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hidden { display: none !important; }
+
+        svg.icon {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        svg.icon-lg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* =====================================================================
+           2. HEADER & NAVIGATION
+           ===================================================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+        }
+
+        .header-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+        }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.125rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-title span { color: var(--accent); }
+
+        .brand-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+        }
+
+        .nav-pills {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg-subtle);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .nav-pill {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .nav-pill:hover { color: var(--text-primary); }
+
+        .nav-pill.active {
+            background: var(--bg-surface);
+            color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-pill {
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-pill:hover { border-color: var(--accent); }
+
+        .btn-mastery {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border-color: rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-icon-only {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            justify-content: center;
+        }
+
+        /* Announcement Banner */
+        .announcement-bar {
+            background: linear-gradient(90deg, #4338ca, #6d28d9, #4338ca);
+            color: #ffffff;
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .announcement-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge-notice {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .countdown-chip {
+            background: rgba(0, 0, 0, 0.28);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* =====================================================================
+           3. MAIN LAYOUT & CARDS
+           ===================================================================== */
+        .main-container {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-sub {
+            margin: 4px 0 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .setup-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 860px) {
+            .setup-grid { grid-template-columns: 1fr; }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        /* Exam Selector Grid */
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 540px) {
+            .exam-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .exam-btn {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: var(--font-sans);
+        }
+
+        .exam-btn:hover { border-color: var(--accent); }
+
+        .exam-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+
+        .exam-btn-title {
+            font-weight: 700;
+            font-size: 0.86rem;
+        }
+
+        .exam-btn-sub {
+            font-size: 0.7rem;
+            opacity: 0.75;
+            margin-top: 2px;
+        }
+
+        /* Form Inputs & Selects */
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 540px) {
+            .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
+        }
+
+        .input-control, .select-control, .textarea-control {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            font-family: var(--font-sans);
+            font-size: 0.86rem;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .input-control:focus, .select-control:focus, .textarea-control:focus {
+            border-color: var(--accent);
+        }
+
+        .textarea-control {
+            resize: vertical;
+            min-height: 76px;
+        }
+
+        /* =====================================================================
+           4. SNAP-TO-QUIZ UPLOAD ZONE & ACTION BUTTONS
+           ===================================================================== */
+        .dropzone {
+            border: 2px dashed var(--border-strong);
+            border-radius: var(--radius-lg);
+            background: var(--bg-input);
+            padding: 18px;
+            text-align: center;
+            transition: all 0.15s ease;
+            margin-bottom: 14px;
+        }
+
+        .dropzone.dragover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .dropzone-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+        }
+
+        .btn-group-center {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 13px 18px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+            transition: transform 0.1s ease, opacity 0.15s ease;
+        }
+
+        .btn-primary:hover { opacity: 0.94; }
+        .btn-primary:active { transform: scale(0.99); }
+
+        .btn-secondary {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 9px 14px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-secondary:hover { border-color: var(--accent); }
+        .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .btn-accent-sm {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .preview-img {
+            max-height: 170px;
+            max-width: 100%;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        /* =====================================================================
+           5. QUIZ / PRACTICE TEST INTERFACE
+           ===================================================================== */
+        .quiz-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        .badge-indigo { background: var(--accent-soft); color: var(--accent); }
+        .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+        .badge-amber { background: var(--amber-soft); color: var(--amber); }
+        .badge-rose { background: var(--rose-soft); color: var(--rose); }
+        .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); font-family: var(--font-mono); }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.25s ease;
+        }
+
+        .passage-box {
+            background: var(--bg-input);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            white-space: pre-line;
+        }
+
+        .question-stem {
+            font-size: 1.08rem;
+            font-weight: 600;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .hint-box {
+            background: var(--amber-soft);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            padding: 13px 15px;
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.15s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .option-btn:disabled { cursor: default; }
+
+        .option-btn.correct {
+            background: var(--emerald-soft);
+            border-color: var(--emerald);
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background: var(--rose-soft);
+            border-color: var(--rose);
+        }
+
+        .option-btn.dimmed { opacity: 0.55; }
+
+        .option-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.76rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--emerald);
+            color: #ffffff;
+            border-color: var(--emerald);
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--rose);
+            color: #ffffff;
+            border-color: var(--rose);
+        }
+
+        .explanation-panel {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .explanation-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .explanation-body {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .eli5-box {
+            margin-top: 10px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            font-size: 0.84rem;
+        }
+
+        .quiz-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Results Summary */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 520px;
+            margin: 20px auto;
+        }
+
+        .stat-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .stat-lbl {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* =====================================================================
+           6. FLASHCARDS & 1-PAGE STUDY GUIDE
+           ===================================================================== */
+        .flashcard-stage {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .flashcard-box {
+            min-height: 270px;
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--border-color);
+            background: var(--bg-surface);
+            box-shadow: var(--shadow-md);
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+            margin: 16px 0;
+        }
+
+        .flashcard-box:hover { border-color: var(--accent); }
+
+        .flashcard-box.flipped {
+            background: #1e1b4b;
+            border-color: #6366f1;
+            color: #ffffff;
+        }
+
+        .fc-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .flashcard-box.flipped .fc-tag { color: #a5b4fc; }
+
+        .fc-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .fc-hook {
+            margin-top: 16px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            font-size: 0.78rem;
+            color: #e0e7ff;
+        }
+
+        .cheatsheet-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 720px) {
+            .cheatsheet-grid { grid-template-columns: 1fr; }
+        }
+
+        .cs-section-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .cs-section-card h3 {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .cs-section-card ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .cs-section-card li { margin-bottom: 6px; }
+
+        /* =====================================================================
+           7. MODALS, ADMIN PORTAL & TOASTS
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 440px;
+            padding: 22px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-card-lg {
+            max-width: 960px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .admin-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-input);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 6px;
+            padding: 0 20px;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .admin-tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 11px 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .admin-tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            font-weight: 700;
+        }
+
+        .admin-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .toast-stack {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 340px;
+            width: calc(100% - 36px);
+            pointer-events: none;
+        }
+
+        .toast-item {
+            pointer-events: auto;
+            background: #1e293b;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .toast-item.success {
+            background: #065f46;
+            border-color: #10b981;
+        }
+
+        @keyframes pulseBar {
+            0% { opacity: 0.45; }
+            50% { opacity: 1; }
+            100% { opacity: 0.45; }
+        }
+        .loading-bar {
+            height: 6px;
+            width: 220px;
+            margin: 14px auto 0;
+            border-radius: 999px;
+            background: var(--accent);
+            animation: pulseBar 1.2s infinite ease-in-out;
+        }
+
+        kbd {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         TOP NAVIGATION BAR
+         ===================================================================== -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand" onclick="switchTab('setup')">
+                <div class="brand-logo">
+                    <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div>
+                    <span class="brand-title">APEX<span>PREP</span></span>
+                    <span class="brand-tag">Offline & Filter-Ready</span>
+                </div>
+            </div>
+
+            <nav class="nav-pills" aria-label="Study Modes">
+                <button id="nav-setup" class="nav-pill active" onclick="switchTab('setup')">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <span>Setup &amp; Snap</span>
+                </button>
+                <button id="nav-quiz" class="nav-pill" onclick="switchTab('quiz')">
+                    <svg class="icon" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <span>Practice Test</span>
+                </button>
+                <button id="nav-flashcards" class="nav-pill" onclick="switchTab('flashcards')">
+                    <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="13" rx="2"/><path d="M6 3h14a2 2 0 0 1 2 2v11"/></svg>
+                    <span>Flashcards</span>
+                </button>
+                <button id="nav-cheatsheet" class="nav-pill" onclick="switchTab('cheatsheet')">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>1-Page Guide</span>
+                </button>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-pill btn-mastery" onclick="toggleStatsModal()" title="View Mastery Stats">
+                    <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span id="header-accuracy">0% Mastery</span>
+                </button>
+                <button class="btn-pill" onclick="openAdminPortal()" title="Admin Portal">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Admin</span>
+                </button>
+                <button class="btn-pill btn-icon-only" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+                    <svg id="theme-icon-sun" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg id="theme-icon-moon" class="icon hidden" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Admin Announcement & Exam Countdown Bar -->
+    <div id="live-announcement-bar" class="announcement-bar hidden">
+        <div class="announcement-inner">
+            <div style="display:flex;align-items:center;gap:8px;font-weight:600;">
+                <span class="badge-notice">Notice</span>
+                <span id="live-announcement-text"></span>
+            </div>
+            <div id="live-countdown-badge" class="countdown-chip hidden">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="live-countdown-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-Blocking Toast Stack -->
+    <div id="toast-stack" class="toast-stack"></div>
+
+    <!-- =====================================================================
+         MAIN WORKSPACE
+         ===================================================================== -->
+    <main class="main-container">
+
+        <!-- =================================================================
+             TAB 1: SETUP & SNAP-TO-QUIZ HUB
+             ================================================================= -->
+        <section id="tab-setup">
+            <div class="card hero-card">
+                <div>
+                    <h1 class="hero-title">Target Your Exam. Eliminate Wasted Time.</h1>
+                    <p class="hero-sub">Select any exam standard &amp; subject, or snap/paste your class notes to build instant practice tests.</p>
+                </div>
+                <button type="button" class="btn-secondary" onclick="loadDemoNotesPreset()">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                    <span>Try Sample Biology SOL Notes</span>
+                </button>
+            </div>
+
+            <div class="setup-grid">
+                <!-- LEFT COLUMN: Exam & Subject Setup -->
+                <div class="card">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="step-badge">1</span> Exam Standard &amp; Subject</h2>
+                        <span style="font-size:0.75rem;color:var(--text-muted);">Tailors rigor &amp; distractors</span>
+                    </div>
+
+                    <label class="field-label">Target Exam Format</label>
+                    <div id="exam-type-grid" class="exam-grid">
+                        <button type="button" class="exam-btn active" data-exam="SAT" onclick="selectExamType('SAT')">
+                            <div class="exam-btn-title">Digital SAT</div>
+                            <div class="exam-btn-sub">College Board Rigor</div>
+                        </button>
+                        <button type="button" class="exam-btn" data-exam="PSAT/NMSQT" onclick="selectExamType('PSAT/NMSQT')">
+                            <div class="exam-btn-title">PSAT / NMSQT</div>
+                            <div class="exam-btn-sub">National Merit Prep</div>
+                        </button>
+                        <button type="button" class="exam-btn" data-exam="Virginia SOL" onclick="selectExamType('Virginia SOL')">
+                            <div class="exam-btn-title">Virginia SOL</div>
+                            <div class="exam-btn-sub">Standards of Learning</div>
+                        </button>
+                        <button type="button" class="exam-btn" data-exam="AP Exam" onclick="selectExamType('AP Exam')">
+                            <div class="exam-btn-title">AP Exam</div>
+                            <div class="exam-btn-sub">College-Level Depth</div>
+                        </button>
+                        <button type="button" class="exam-btn" data-exam="Classroom Quiz" onclick="selectExamType('Classroom Quiz')">
+                            <div class="exam-btn-title">Class Quiz</div>
+                            <div class="exam-btn-sub">Fast Recall &amp; Check</div>
+                        </button>
+                        <button type="button" class="exam-btn" data-exam="Final / Midterm" onclick="selectExamType('Final / Midterm')">
+                            <div class="exam-btn-title">Final Exam</div>
+                            <div class="exam-btn-sub">Cumulative Review</div>
+                        </button>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label for="subject-select" class="field-label">Subject Area</label>
+                            <select id="subject-select" class="select-control" onchange="updateTopicPlaceholder()">
+                                <optgroup label="Mathematics">
+                                    <option value="Algebra 1 & 2">Algebra 1 &amp; 2</option>
+                                    <option value="Geometry & Trigonometry">Geometry &amp; Trigonometry</option>
+                                    <option value="SAT/PSAT Math (All Domains)">SAT/PSAT Math (All Domains)</option>
+                                    <option value="Pre-Calculus & Calculus">Pre-Calculus &amp; Calculus</option>
+                                    <option value="Statistics & Probability">Statistics &amp; Probability</option>
+                                </optgroup>
+                                <optgroup label="English & Reading/Writing">
+                                    <option value="SAT/PSAT Reading & Writing">SAT/PSAT Reading &amp; Writing</option>
+                                    <option value="English Literature & Composition">English Literature &amp; Composition</option>
+                                    <option value="Grammar, Rhetoric & Vocabulary">Grammar, Rhetoric &amp; Vocabulary</option>
+                                </optgroup>
+                                <optgroup label="Sciences">
+                                    <option value="Biology (SOL / AP)">Biology (SOL / AP)</option>
+                                    <option value="Chemistry">Chemistry</option>
+                                    <option value="Physics">Physics</option>
+                                    <option value="Earth & Environmental Science">Earth &amp; Environmental Science</option>
+                                </optgroup>
+                                <optgroup label="History & Social Studies">
+                                    <option value="US & Virginia History">US &amp; Virginia History</option>
+                                    <option value="World History & Geography">World History &amp; Geography</option>
+                                    <option value="Civics, Government & Economics">Civics, Government &amp; Economics</option>
+                                    <option value="Psychology">Psychology</option>
+                                </optgroup>
+                                <optgroup label="World Languages & Computer Science">
+                                    <option value="Spanish">Spanish</option>
+                                    <option value="French">French</option>
+                                    <option value="Computer Science">Computer Science (Python / Java)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="topic-input" class="field-label">Specific Unit / Concept (Optional)</label>
+                            <input type="text" id="topic-input" class="input-control" placeholder="e.g., Quadratics, linear systems...">
+                        </div>
+                    </div>
+
+                    <div class="form-row-3">
+                        <div>
+                            <label for="question-count" class="field-label">Questions</label>
+                            <select id="question-count" class="select-control">
+                                <option value="3">3 (Quick Drill)</option>
+                                <option value="5" selected>5 (Standard)</option>
+                                <option value="10">10 (Mini-Exam)</option>
+                                <option value="15">15 (Full Section)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="difficulty-select" class="field-label">Difficulty</label>
+                            <select id="difficulty-select" class="select-control">
+                                <option value="Foundational">Foundational</option>
+                                <option value="Exam-Standard" selected>Exam-Standard</option>
+                                <option value="Hard / 750+ Level">Hard / 750+ Level</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="timer-mode" class="field-label">Pacing</label>
+                            <select id="timer-mode" class="select-control">
+                                <option value="untimed">Untimed Mastery</option>
+                                <option value="timed">Exam Timer (75s/Q)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Snap Notes & Launch Controls -->
+                <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                    <div>
+                        <div class="section-header">
+                            <h2 class="section-title"><span class="step-badge">2</span> Snap Notes to Quiz</h2>
+                            <span class="badge badge-indigo">Camera &amp; OCR Ready</span>
+                        </div>
+
+                        <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event)">
+                        <input type="file" id="file-input" accept="image/png, image/jpeg, image/webp" class="hidden" onchange="handleImageUpload(event)">
+
+                        <div id="upload-dropzone" class="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                            <div id="image-preview-wrapper" class="hidden">
+                                <img id="notes-image-preview" class="preview-img" src="" alt="Uploaded study notes">
+                                <button type="button" class="btn-secondary" onclick="clearUploadedImage()">Remove Photo</button>
+                            </div>
+
+                            <div id="upload-prompt-content">
+                                <div class="dropzone-icon">
+                                    <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                </div>
+                                <div style="font-weight:700;font-size:0.88rem;">Have class notes, a worksheet, or textbook page?</div>
+                                <div style="font-size:0.76rem;color:var(--text-muted);margin-top:3px;">Take a picture or upload an image to turn it into a test.</div>
+                                <div class="btn-group-center">
+                                    <button type="button" class="btn-accent-sm" onclick="document.getElementById('camera-input').click()">
+                                        <svg class="icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                        <span>Take Photo</span>
+                                    </button>
+                                    <button type="button" class="btn-secondary" onclick="document.getElementById('file-input').click()">
+                                        <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                        <span>Upload Image</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:14px;">
+                            <label for="notes-text-input" class="field-label">Or Paste Study Notes / Formulas (Optional)</label>
+                            <textarea id="notes-text-input" class="textarea-control" placeholder="Paste definitions, equations, dates, or bullet points here..."></textarea>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        <button type="button" class="btn-primary" onclick="generateStudySession('quiz')">
+                            <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>Generate Practice Test Now</span>
+                        </button>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                            <button type="button" class="btn-secondary" onclick="generateStudySession('flashcards')">
+                                <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="13" rx="2"/><path d="M6 3h14a2 2 0 0 1 2 2v11"/></svg>
+                                <span>Active Flashcards</span>
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="generateStudySession('cheatsheet')">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                <span>1-Page Study Guide</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             LOADING PANEL
+             ================================================================= -->
+        <section id="loading-panel" class="card hidden" style="text-align:center;padding:56px 20px;">
+            <h3 id="loading-title" style="margin:0;font-size:1.15rem;font-weight:800;">Synthesizing High-Yield Questions...</h3>
+            <p style="margin:6px 0 0;font-size:0.86rem;color:var(--text-muted);">Aligning to exam rigor, eliminating fluff, and building step-by-step rationales.</p>
+            <div class="loading-bar"></div>
+        </section>
+
+        <!-- =================================================================
+             TAB 2: PRACTICE TEST SIMULATOR
+             ================================================================= -->
+        <section id="tab-quiz" class="hidden">
+            <div id="quiz-empty-state" class="card" style="text-align:center;padding:56px 20px;">
+                <h3 style="margin:0;font-size:1.05rem;font-weight:800;">No Active Practice Test Yet</h3>
+                <p style="margin:6px auto 16px;max-width:420px;font-size:0.86rem;color:var(--text-muted);">Pick an exam and subject or snap your notes in Setup &amp; Snap to launch an instant practice test.</p>
+                <button type="button" class="btn-accent-sm" onclick="switchTab('setup')">Go to Setup &amp; Snap</button>
+            </div>
+
+            <div id="quiz-workspace" class="hidden">
+                <div class="card quiz-topbar">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <span id="quiz-badge-exam" class="badge badge-indigo">SAT</span>
+                        <span id="quiz-badge-subject" style="font-weight:700;font-size:0.88rem;">Algebra</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div id="quiz-timer-box" class="badge badge-amber hidden">
+                            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span id="quiz-timer-display">05:00</span>
+                        </div>
+                        <div style="font-size:0.85rem;font-weight:700;">
+                            Question <span id="q-current-num" style="color:var(--accent);">1</span> of <span id="q-total-num">5</span>
+                        </div>
+                        <span class="badge badge-emerald">Score: <span id="q-score-num">0</span></span>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div id="quiz-progress-bar" class="progress-fill" style="width:20%;"></div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+                        <span id="q-concept-tag" class="badge badge-neutral">Concept</span>
+                        <div style="display:flex;gap:8px;">
+                            <button type="button" id="btn-hint" class="btn-secondary" onclick="toggleHint()">Quick Hint</button>
+                            <button type="button" id="btn-similar" class="btn-secondary" onclick="generateSimilarQuestion()">Drill Similar</button>
+                        </div>
+                    </div>
+
+                    <div id="q-passage-box" class="passage-box hidden"></div>
+                    <div id="q-stem" class="question-stem"></div>
+
+                    <div id="q-hint-box" class="hint-box hidden">
+                        <strong>Hint:</strong>
+                        <span id="q-hint-text"></span>
+                    </div>
+
+                    <div id="q-options-list" class="options-stack"></div>
+
+                    <div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:14px;">
+                        Shortcut: Press <kbd>1</kbd>-<kbd>4</kbd> or <kbd>A</kbd>-<kbd>D</kbd> to answer, <kbd>Enter</kbd> for next.
+                    </div>
+
+                    <div id="q-explanation-box" class="explanation-panel hidden">
+                        <div class="explanation-header">
+                            <span id="q-result-badge" class="badge"></span>
+                            <button type="button" id="btn-eli5" class="btn-secondary" onclick="explainEvenSimpler()">Explain Even Simpler</button>
+                        </div>
+                        <div id="q-explanation-text" class="explanation-body"></div>
+                        <div id="q-eli5-box" class="eli5-box hidden"></div>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <button type="button" id="btn-prev-q" class="btn-secondary" onclick="navigateQuestion(-1)">Previous</button>
+                        <button type="button" id="btn-next-q" class="btn-accent-sm" onclick="navigateQuestion(1)">Next Question</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post-Quiz Diagnostic Breakdown -->
+            <div id="quiz-results-panel" class="card hidden" style="text-align:center;padding:32px 20px;">
+                <h2 style="margin:0;font-size:1.5rem;font-weight:800;">Session Complete!</h2>
+                <p style="margin:6px 0 0;font-size:0.88rem;color:var(--text-muted);">High-yield accuracy &amp; weak-spot breakdown:</p>
+
+                <div class="results-grid">
+                    <div class="stat-box">
+                        <div id="res-score-pct" class="stat-val" style="color:var(--accent);">80%</div>
+                        <div class="stat-lbl">Accuracy</div>
+                    </div>
+                    <div class="stat-box">
+                        <div id="res-correct-count" class="stat-val" style="color:var(--emerald);">4/5</div>
+                        <div class="stat-lbl">Correct</div>
+                    </div>
+                    <div class="stat-box">
+                        <div id="res-time-taken" class="stat-val" style="color:var(--amber);">02:14</div>
+                        <div class="stat-lbl">Time</div>
+                    </div>
+                </div>
+
+                <div id="weak-spots-container" class="hidden" style="max-width:520px;margin:0 auto 20px;text-align:left;padding:14px;border-radius:12px;background:var(--rose-soft);border:1px solid rgba(244,63,94,0.3);">
+                    <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;color:var(--rose);margin-bottom:6px;">Targeted Weak Spots to Drill</div>
+                    <ul id="weak-spots-list" style="margin:0;padding-left:18px;font-size:0.85rem;"></ul>
+                </div>
+
+                <div class="btn-group-center">
+                    <button type="button" id="btn-drill-weak" class="btn-accent-sm hidden" style="background:var(--rose);" onclick="drillWeakSpots()">Drill Missed Concepts</button>
+                    <button type="button" class="btn-accent-sm" onclick="generateStudySession('quiz')">New Question Set</button>
+                    <button type="button" class="btn-secondary" onclick="switchTab('setup')">Change Topic / Notes</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 3: ACTIVE RECALL FLASHCARDS
+             ================================================================= -->
+        <section id="tab-flashcards" class="hidden">
+            <div id="fc-empty-state" class="card" style="text-align:center;padding:56px 20px;">
+                <h3 style="margin:0;font-size:1.05rem;font-weight:800;">No Flashcard Deck Generated Yet</h3>
+                <p style="margin:6px auto 16px;max-width:420px;font-size:0.86rem;color:var(--text-muted);">Generate active recall cards from your chosen subject or snapped notes.</p>
+                <button type="button" class="btn-accent-sm" onclick="generateStudySession('flashcards')">Generate Deck Now</button>
+            </div>
+
+            <div id="fc-workspace" class="flashcard-stage hidden">
+                <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                    <span style="font-size:0.86rem;font-weight:700;">Card <span id="fc-index" style="color:var(--accent);">1</span> of <span id="fc-total">6</span></span>
+                    <span id="fc-mastery-tally" class="badge badge-emerald">Got It: 0 • Learning: 0</span>
+                    <button type="button" class="btn-secondary" onclick="generateStudySession('flashcards')">Regenerate</button>
+                </div>
+
+                <div id="fc-card-box" class="flashcard-box" onclick="flipFlashcard()">
+                    <div id="fc-side-label" class="fc-tag">Front • Term / Prompt</div>
+                    <div id="fc-main-text" class="fc-text"></div>
+                    <div id="fc-memory-hook" class="fc-hook hidden"></div>
+                    <div style="margin-top:18px;font-size:0.74rem;opacity:0.65;">Click card or press <kbd>Space</kbd> to flip</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                    <button type="button" class="btn-secondary" style="border-color:var(--amber);color:var(--amber);" onclick="markFlashcardStatus('learning')">Still Learning</button>
+                    <button type="button" class="btn-secondary" style="border-color:var(--emerald);color:var(--emerald);" onclick="markFlashcardStatus('known')">Got It!</button>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <button type="button" class="btn-secondary" onclick="navigateFlashcard(-1)">Previous Card</button>
+                    <button type="button" class="btn-secondary" onclick="navigateFlashcard(1)">Next Card</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 4: 1-PAGE ZERO-FLUFF STUDY GUIDE
+             ================================================================= -->
+        <section id="tab-cheatsheet" class="hidden">
+            <div id="cs-empty-state" class="card" style="text-align:center;padding:56px 20px;">
+                <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Zero-Fluff 1-Page Study Guide</h3>
+                <p style="margin:6px auto 16px;max-width:440px;font-size:0.86rem;color:var(--text-muted);">Condense your exam topic or uploaded notes into a high-yield cram sheet with formulas, rules, and trap alerts.</p>
+                <button type="button" class="btn-accent-sm" onclick="generateStudySession('cheatsheet')">Generate 1-Page Study Guide</button>
+            </div>
+
+            <div id="cs-workspace" class="card hidden">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border-color);">
+                    <div>
+                        <span style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:var(--emerald);">Last-Minute Exam Briefing</span>
+                        <h2 id="cs-title" style="margin:2px 0 0;font-size:1.25rem;font-weight:800;">High-Yield Study Sheet</h2>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="btn-secondary" onclick="copyCheatSheet()">Copy Guide</button>
+                        <button type="button" class="btn-accent-sm" onclick="generateStudySession('quiz')">Quiz Me On This</button>
+                    </div>
+                </div>
+                <div id="cs-content" class="cheatsheet-grid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         MASTERY TRACKER MODAL
+         ===================================================================== -->
+    <div id="stats-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Your Mastery Tracker</h3>
+                <button type="button" class="btn-secondary" onclick="toggleStatsModal()">Close</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+                <div class="stat-box">
+                    <div id="modal-total-q" class="stat-val" style="color:var(--accent);">0</div>
+                    <div class="stat-lbl">Questions Answered</div>
+                </div>
+                <div class="stat-box">
+                    <div id="modal-acc-pct" class="stat-val" style="color:var(--emerald);">0%</div>
+                    <div class="stat-lbl">Overall Accuracy</div>
+                </div>
+            </div>
+            <div class="field-label">Subject Breakdown</div>
+            <div id="modal-subject-list" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:0.82rem;margin-bottom:16px;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border-color);">
+                <button type="button" class="btn-secondary" style="color:var(--rose);" onclick="resetStats()">Reset Stats</button>
+                <button type="button" class="btn-accent-sm" onclick="toggleStatsModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ADMIN PIN LOGIN MODAL
+         ===================================================================== -->
+    <div id="admin-login-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <div>
+                    <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Admin Portal Access</h3>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">Instructor &amp; Custom Question Bank Controls</div>
+                </div>
+                <button type="button" class="btn-secondary" onclick="closeAdminLogin()">Close</button>
+            </div>
+            <form onsubmit="submitAdminPin(event)">
+                <label for="admin-pin-input" class="field-label">Enter Admin PIN (Default: 1234)</label>
+                <input type="password" id="admin-pin-input" class="input-control" maxlength="12" placeholder="1234" style="text-align:center;font-family:var(--font-mono);font-size:1.1rem;letter-spacing:0.2em;margin-bottom:10px;" required>
+                <p id="admin-pin-feedback" class="hidden" style="color:var(--amber);font-size:0.78rem;text-align:center;margin:0 0 10px;">Incorrect PIN. Default demo PIN is 1234.</p>
+                <button type="submit" class="btn-primary">Unlock Admin Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ADMIN COMMAND CENTER MODAL
+         ===================================================================== -->
+    <div id="admin-dashboard-modal" class="modal-backdrop hidden">
+        <div class="modal-card modal-card-lg">
+            <div class="admin-header">
+                <div>
+                    <h2 style="margin:0;font-size:1.08rem;font-weight:800;">APEX PREP Admin Command Center</h2>
+                    <div style="font-size:0.76rem;color:var(--text-muted);">Manage custom questions, announcements, student analytics &amp; settings</div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-secondary" onclick="lockAdminPortal()">Lock</button>
+                    <button type="button" class="btn-secondary" onclick="closeAdminDashboard()">Close</button>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button type="button" id="admin-tab-btn-overview" class="admin-tab-btn active" onclick="switchAdminTab('overview')">Overview &amp; Analytics</button>
+                <button type="button" id="admin-tab-btn-questions" class="admin-tab-btn" onclick="switchAdminTab('questions')">Custom Question Bank (<span id="admin-q-count-badge">0</span>)</button>
+                <button type="button" id="admin-tab-btn-announcements" class="admin-tab-btn" onclick="switchAdminTab('announcements')">Announcements &amp; Countdown</button>
+                <button type="button" id="admin-tab-btn-settings" class="admin-tab-btn" onclick="switchAdminTab('settings')">Platform Settings</button>
+            </div>
+
+            <div class="admin-body">
+                <!-- 1. OVERVIEW -->
+                <div id="admin-view-overview">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;">
+                        <div class="stat-box">
+                            <div id="adm-stat-quizzes" class="stat-val" style="color:var(--accent);">0</div>
+                            <div class="stat-lbl">Quizzes Completed</div>
+                        </div>
+                        <div class="stat-box">
+                            <div id="adm-stat-questions" class="stat-val" style="color:var(--violet);">0</div>
+                            <div class="stat-lbl">Questions Answered</div>
+                        </div>
+                        <div class="stat-box">
+                            <div id="adm-stat-accuracy" class="stat-val" style="color:var(--emerald);">0%</div>
+                            <div class="stat-lbl">Average Accuracy</div>
+                        </div>
+                        <div class="stat-box">
+                            <div id="adm-stat-custom" class="stat-val" style="color:var(--amber);">0</div>
+                            <div class="stat-lbl">Custom Questions</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="card" style="background:var(--bg-input);">
+                            <h3 style="margin:0 0 10px;font-size:0.9rem;font-weight:700;">Subject Mastery Breakdown</h3>
+                            <div id="adm-subject-bars" style="display:flex;flex-direction:column;gap:10px;font-size:0.8rem;"></div>
+                        </div>
+                        <div class="card" style="background:var(--bg-input);">
+                            <h3 style="margin:0 0 10px;font-size:0.9rem;font-weight:700;">Recent Session Activity Log</h3>
+                            <div id="adm-activity-log" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;font-size:0.8rem;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. CUSTOM QUESTION BANK -->
+                <div id="admin-view-questions" class="hidden">
+                    <div class="card" style="background:var(--bg-input);margin-bottom:18px;">
+                        <h3 id="adm-q-form-title" style="margin:0 0 12px;font-size:0.92rem;font-weight:800;">Add Custom Exam Question</h3>
+                        <form id="adm-question-form" onsubmit="saveAdminQuestion(event)">
+                            <input type="hidden" id="adm-edit-q-id" value="">
+                            <div class="form-row-3" style="margin-bottom:10px;">
+                                <div>
+                                    <label class="field-label">Exam Format</label>
+                                    <select id="adm-q-exam" class="select-control">
+                                        <option value="SAT">SAT</option>
+                                        <option value="PSAT/NMSQT">PSAT/NMSQT</option>
+                                        <option value="Virginia SOL">Virginia SOL</option>
+                                        <option value="AP Exam">AP Exam</option>
+                                        <option value="Classroom Quiz">Classroom Quiz</option>
+                                        <option value="Final / Midterm">Final / Midterm</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="field-label">Subject</label>
+                                    <select id="adm-q-subject" class="select-control">
+                                        <option value="Algebra 1 & 2">Algebra 1 &amp; 2</option>
+                                        <option value="Geometry & Trigonometry">Geometry &amp; Trigonometry</option>
+                                        <option value="SAT/PSAT Math (All Domains)">SAT/PSAT Math (All Domains)</option>
+                                        <option value="Pre-Calculus & Calculus">Pre-Calculus &amp; Calculus</option>
+                                        <option value="Statistics & Probability">Statistics &amp; Probability</option>
+                                        <option value="SAT/PSAT Reading & Writing">SAT/PSAT Reading &amp; Writing</option>
+                                        <option value="English Literature & Composition">English Literature &amp; Composition</option>
+                                        <option value="Grammar, Rhetoric & Vocabulary">Grammar, Rhetoric &amp; Vocabulary</option>
+                                        <option value="Biology (SOL / AP)">Biology (SOL / AP)</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Earth & Environmental Science">Earth &amp; Environmental Science</option>
+                                        <option value="US & Virginia History">US &amp; Virginia History</option>
+                                        <option value="World History & Geography">World History &amp; Geography</option>
+                                        <option value="Civics, Government & Economics">Civics, Government &amp; Economics</option>
+                                        <option value="Psychology">Psychology</option>
+                                        <option value="Spanish">Spanish</option>
+                                        <option value="French">French</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="field-label">Concept Tag</label>
+                                    <input type="text" id="adm-q-concept" class="input-control" placeholder="e.g., Quadratic Vertex" required>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:10px;">
+                                <label class="field-label">Question Stem</label>
+                                <textarea id="adm-q-stem" class="textarea-control" style="min-height:58px;" placeholder="Enter exam question..." required></textarea>
+                            </div>
+
+                            <div class="form-row-2" style="margin-bottom:10px;">
+                                <input type="text" id="adm-q-opt0" class="input-control" placeholder="Option A" required>
+                                <input type="text" id="adm-q-opt1" class="input-control" placeholder="Option B" required>
+                                <input type="text" id="adm-q-opt2" class="input-control" placeholder="Option C" required>
+                                <input type="text" id="adm-q-opt3" class="input-control" placeholder="Option D" required>
+                            </div>
+
+                            <div class="form-row-2" style="margin-bottom:10px;">
+                                <div>
+                                    <label class="field-label">Correct Option</label>
+                                    <select id="adm-q-correct" class="select-control">
+                                        <option value="0">Option A</option>
+                                        <option value="1">Option B</option>
+                                        <option value="2">Option C</option>
+                                        <option value="3">Option D</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="field-label">Quick Hint</label>
+                                    <input type="text" id="adm-q-hint" class="input-control" placeholder="1-sentence strategic nudge..." required>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:12px;">
+                                <label class="field-label">Step-by-Step Explanation</label>
+                                <textarea id="adm-q-explanation" class="textarea-control" style="min-height:54px;" placeholder="Explain why the right answer works..." required></textarea>
+                            </div>
+
+                            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                                <div style="display:flex;gap:8px;">
+                                    <button type="submit" class="btn-accent-sm">Save Question</button>
+                                    <button type="button" class="btn-secondary" onclick="resetAdminQuestionForm()">Clear</button>
+                                </div>
+                                <div style="display:flex;gap:8px;">
+                                    <button type="button" class="btn-secondary" onclick="exportCustomQuestionsJson()">Export JSON</button>
+                                    <label class="btn-secondary" style="cursor:pointer;">
+                                        Import JSON
+                                        <input type="file" accept=".json" class="hidden" onchange="importCustomQuestionsJson(event)">
+                                    </label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="field-label">Saved Custom Questions</div>
+                    <div id="adm-custom-questions-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+                </div>
+
+                <!-- 3. ANNOUNCEMENTS -->
+                <div id="admin-view-announcements" class="hidden">
+                    <div class="card" style="background:var(--bg-input);">
+                        <h3 style="margin:0 0 12px;font-size:0.92rem;font-weight:800;">Live Top Banner &amp; Exam Countdown</h3>
+                        <div style="margin-bottom:12px;">
+                            <label class="field-label">Banner Announcement Text</label>
+                            <input type="text" id="adm-announcement-input" class="input-control" placeholder="e.g., Virginia SOL Testing Starts Monday — Drill Algebra & Biology!">
+                        </div>
+                        <div class="form-row-2" style="margin-bottom:12px;">
+                            <div>
+                                <label class="field-label">Target Exam Label</label>
+                                <input type="text" id="adm-countdown-label" class="input-control" placeholder="e.g., SAT Test Day">
+                            </div>
+                            <div>
+                                <label class="field-label">Target Exam Date</label>
+                                <input type="date" id="adm-countdown-date" class="input-control">
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:8px;">
+                            <button type="button" class="btn-accent-sm" onclick="saveAnnouncementSettings()">Publish Banner</button>
+                            <button type="button" class="btn-secondary" onclick="clearAnnouncementSettings()">Clear Banner</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. SETTINGS -->
+                <div id="admin-view-settings" class="hidden">
+                    <div class="form-row-2">
+                        <div class="card" style="background:var(--bg-input);">
+                            <h3 style="margin:0 0 8px;font-size:0.92rem;font-weight:800;">Optional Gemini API Key Override</h3>
+                            <p style="margin:0 0 10px;font-size:0.78rem;color:var(--text-muted);">Works 100% offline with built-in subjects &amp; note synthesis. Optionally add an API key when on unrestricted Wi-Fi.</p>
+                            <input type="password" id="adm-api-key-input" class="input-control" placeholder="AIzaSy... (Optional)" style="margin-bottom:10px;font-family:var(--font-mono);">
+                            <div style="display:flex;gap:8px;">
+                                <button type="button" class="btn-accent-sm" onclick="saveAdminApiKey()">Save Key</button>
+                                <button type="button" class="btn-secondary" onclick="clearAdminApiKey()">Clear</button>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background:var(--bg-input);">
+                            <h3 style="margin:0 0 8px;font-size:0.92rem;font-weight:800;">Security &amp; Analytics Reset</h3>
+                            <label class="field-label">Update Admin PIN</label>
+                            <div style="display:flex;gap:8px;margin-bottom:14px;">
+                                <input type="text" id="adm-new-pin-input" class="input-control" maxlength="12" placeholder="New PIN">
+                                <button type="button" class="btn-accent-sm" onclick="updateAdminPin()">Update</button>
+                            </div>
+                            <button type="button" class="btn-secondary" style="color:var(--rose);" onclick="resetAllAdminAnalytics()">Reset All Student Analytics</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. STATE & STORAGE INITIALIZATION
+        // =====================================================================
+        const apiKey = "";
+        const GEMINI_MODEL = "gemini-2.5-flash";
+
+        const state = {
+            examType: "SAT",
+            uploadedImageBase64: null,
+            uploadedImageMimeType: null,
+            isAdminAuthenticated: false,
+            quiz: {
+                questions: [],
+                currentIndex: 0,
+                userAnswers: {},
+                timerInterval: null,
+                secondsElapsed: 0,
+                secondsRemaining: 0,
+                isTimed: false
+            },
+            flashcards: {
+                cards: [],
+                currentIndex: 0,
+                isFlipped: false,
+                status: {}
+            },
+            cheatSheet: null,
+            stats: JSON.parse(localStorage.getItem('apex_prep_stats') || '{"total":0,"correct":0,"quizzesCompleted":0,"subjects":{},"activityLog":[]}'),
+            admin: {
+                pin: localStorage.getItem('apex_admin_pin') || '1234',
+                customApiKey: localStorage.getItem('apex_admin_apikey') || '',
+                customQuestions: JSON.parse(localStorage.getItem('apex_admin_questions') || '[]'),
+                announcement: JSON.parse(localStorage.getItem('apex_admin_announcement') || '{"text":"","label":"","date":""}')
+            }
+        };
+
+        if (typeof state.stats.quizzesCompleted !== 'number') state.stats.quizzesCompleted = 0;
+        if (!Array.isArray(state.stats.activityLog)) state.stats.activityLog = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateStatsUI();
+            updateTopicPlaceholder();
+            renderLiveAnnouncementBanner();
+
+            document.addEventListener('keydown', (e) => {
+                if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+                if (!document.getElementById('tab-flashcards').classList.contains('hidden') && state.flashcards.cards.length > 0) {
+                    if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+                    else if (e.code === 'ArrowRight') navigateFlashcard(1);
+                    else if (e.code === 'ArrowLeft') navigateFlashcard(-1);
+                }
+
+                if (!document.getElementById('tab-quiz').classList.contains('hidden') && !document.getElementById('quiz-workspace').classList.contains('hidden')) {
+                    const keyMap = { 'Digit1': 0, 'KeyA': 0, 'Digit2': 1, 'KeyB': 1, 'Digit3': 2, 'KeyC': 2, 'Digit4': 3, 'KeyD': 3 };
+                    if (keyMap[e.code] !== undefined) selectAnswer(keyMap[e.code]);
+                    else if (e.code === 'Enter') navigateQuestion(1);
+                }
+            });
+        });
+
+        // =====================================================================
+        // 2. THEME, TABS & TOASTS
+        // =====================================================================
+        function toggleTheme() {
+            const html = document.documentElement;
+            const sun = document.getElementById('theme-icon-sun');
+            const moon = document.getElementById('theme-icon-moon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            } else {
+                html.classList.add('dark');
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            }
+        }
+
+        function switchTab(tabName) {
+            ['setup', 'quiz', 'flashcards', 'cheatsheet'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`nav-${t}`).classList.remove('active');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`nav-${tabName}`).classList.add('active');
+        }
+
+        function showToast(message, type = 'info') {
+            const stack = document.getElementById('toast-stack');
+            const toast = document.createElement('div');
+            toast.className = `toast-item ${type === 'success' ? 'success' : ''}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span><button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:700;">✕</button>`;
+            stack.appendChild(toast);
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 3800);
+        }
+
+        // =====================================================================
+        // 3. SETUP & SNAP-TO-QUIZ IMAGE HANDLING
+        // =====================================================================
+        function selectExamType(exam) {
+            state.examType = exam;
+            document.querySelectorAll('.exam-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.exam === exam);
+            });
+        }
+
+        function updateTopicPlaceholder() {
+            const subject = document.getElementById('subject-select').value;
+            const input = document.getElementById('topic-input');
+            const map = {
+                'Algebra 1 & 2': 'e.g., Quadratics, factoring, systems of equations...',
+                'Geometry & Trigonometry': 'e.g., Right triangles, circles, SOHCAHTOA...',
+                'SAT/PSAT Math (All Domains)': 'e.g., Linear functions, exponential growth, statistics...',
+                'SAT/PSAT Reading & Writing': 'e.g., Transitions, punctuation, command of evidence...',
+                'Biology (SOL / AP)': 'e.g., Cellular respiration, photosynthesis, DNA replication...',
+                'Chemistry': 'e.g., Periodic trends, bonding, stoichiometry...',
+                'Physics': 'e.g., Kinematics, Newton’s laws, energy conservation...',
+                'US & Virginia History': 'e.g., Constitutional Convention, Civil War, Cold War...',
+                'Computer Science': 'e.g., Loops, arrays/lists, conditionals, algorithms...'
+            };
+            input.placeholder = map[subject] || 'e.g., Unit 3 concepts, formulas, or leave blank for mixed...';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            document.getElementById('upload-dropzone').classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            document.getElementById('upload-dropzone').classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            document.getElementById('upload-dropzone').classList.remove('dragover');
+            const file = e.dataTransfer?.files?.[0];
+            if (file) processImageFile(file);
+        }
+
+        function handleImageUpload(e) {
+            const file = e.target.files?.[0];
+            if (file) processImageFile(file);
+        }
+
+        function processImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Please choose an image file (JPG, PNG, WebP).');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_DIM = 1280;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > MAX_DIM) { h *= MAX_DIM / w; w = MAX_DIM; }
+                    else if (h > MAX_DIM) { w *= MAX_DIM / h; h = MAX_DIM; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    state.uploadedImageBase64 = dataUrl.split(',')[1];
+                    state.uploadedImageMimeType = 'image/jpeg';
+
+                    document.getElementById('notes-image-preview').src = dataUrl;
+                    document.getElementById('image-preview-wrapper').classList.remove('hidden');
+                    document.getElementById('upload-prompt-content').classList.add('hidden');
+                    showToast('Notes photo captured! Ready to generate test.', 'success');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearUploadedImage() {
+            state.uploadedImageBase64 = null;
+            state.uploadedImageMimeType = null;
+            document.getElementById('camera-input').value = '';
+            document.getElementById('file-input').value = '';
+            document.getElementById('notes-image-preview').src = '';
+            document.getElementById('image-preview-wrapper').classList.add('hidden');
+            document.getElementById('upload-prompt-content').classList.remove('hidden');
+        }
+
+        function loadDemoNotesPreset() {
+            selectExamType('Virginia SOL');
+            document.getElementById('subject-select').value = 'Biology (SOL / AP)';
+            document.getElementById('topic-input').value = 'Cellular Respiration & Photosynthesis';
+            document.getElementById('notes-text-input').value =
+`Photosynthesis (Chloroplasts): 6CO2 + 6H2O + Light Energy -> C6H12O6 + 6O2.
+Light-Dependent Reactions (Thylakoid): Split H2O, release O2, produce ATP and NADPH.
+Calvin Cycle (Stroma): Uses ATP, NADPH, and CO2 to synthesize glucose.
+Cellular Respiration (Mitochondria): C6H12O6 + 6O2 -> 6CO2 + 6H2O + 36-38 ATP.
+Glycolysis (Cytoplasm): Breaks glucose into 2 pyruvate and 2 net ATP without oxygen.
+Electron Transport Chain (Inner Membrane): Uses O2 as final electron acceptor to yield ~32-34 ATP.`;
+            showToast('Loaded sample Biology SOL notes! Click "Generate Practice Test Now".', 'info');
+        }
+
+        // =====================================================================
+        // 4. HYBRID CLOUD + 100% OFFLINE MULTI-SUBJECT CURRICULUM ENGINE
+        // =====================================================================
+        function extractJsonSafely(raw) {
+            if (!raw) return null;
+            try {
+                return JSON.parse(raw.replace(/```json/gi, '').replace(/```/g, '').trim());
+            } catch (_) {
+                const match = raw.match(/\{[\s\S]*\}/);
+                if (match) {
+                    try { return JSON.parse(match[0]); } catch (__) { return null; }
+                }
+                return null;
+            }
+        }
+
+        async function callGeminiAPI(payload) {
+            const activeKey = state.admin.customApiKey || apiKey;
+            if (!activeKey) return null;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${activeKey}`;
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 8000);
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+                clearTimeout(timer);
+                if (!res.ok) return null;
+                const data = await res.json();
+                return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+            } catch (_) {
+                clearTimeout(timer);
+                return null;
+            }
+        }
+
+        function generateDynamicMathPool(count, examType) {
+            const builders = [
+                () => {
+                    const m = Math.floor(Math.random() * 5) + 2;
+                    const b = Math.floor(Math.random() * 9) + 1;
+                    const x = Math.floor(Math.random() * 6) + 2;
+                    const ans = m * x + b;
+                    return {
+                        concept: "Linear Functions",
+                        passage: "",
+                        question: `The function f is defined by f(x) = ${m}x + ${b}. What is the value of f(${x})?`,
+                        options: [`${ans}`, `${m + x + b}`, `${m * x - b}`, `${ans + m}`],
+                        correctIndex: 0,
+                        hint: `Substitute ${x} for x in ${m}x + ${b}.`,
+                        explanation: `Step 1: f(${x}) = ${m}(${x}) + ${b} = ${m * x} + ${b} = ${ans}.\nTrap check: Adding all numbers gives ${m + x + b}.`
+                    };
+                },
+                () => {
+                    const r1 = Math.floor(Math.random() * 4) + 1;
+                    const r2 = Math.floor(Math.random() * 5) + 2;
+                    const b = -(r1 + r2);
+                    const c = r1 * r2;
+                    return {
+                        concept: "Quadratic Roots",
+                        passage: "",
+                        question: `What is the sum of the solutions to x² ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}x + ${c} = 0?`,
+                        options: [`${r1 + r2}`, `${-(r1 + r2)}`, `${c}`, `${Math.abs(r1 - r2)}`],
+                        correctIndex: 0,
+                        hint: `Factor (x - r₁)(x - r₂) = 0 or use -b/a.`,
+                        explanation: `Factoring yields (x - ${r1})(x - ${r2}) = 0, so x = ${r1} and x = ${r2}. Their sum is ${r1} + ${r2} = ${r1 + r2}.`
+                    };
+                },
+                () => {
+                    const triples = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]];
+                    const [a, b, c] = triples[Math.floor(Math.random() * triples.length)];
+                    return {
+                        concept: "Right Triangle Trigonometry",
+                        passage: "",
+                        question: `A right triangle has legs of lengths ${a} and ${b}. What is sin(θ) for the angle θ opposite the side of length ${a}?`,
+                        options: [`${a}/${c}`, `${b}/${c}`, `${a}/${b}`, `${c}/${a}`],
+                        correctIndex: 0,
+                        hint: `Find the hypotenuse using a² + b² = c², then use Opposite / Hypotenuse.`,
+                        explanation: `Hypotenuse c = √(${a}² + ${b}²) = ${c}. Therefore, sin(θ) = Opposite / Hypotenuse = ${a}/${c}.`
+                    };
+                },
+                () => {
+                    const init = (Math.floor(Math.random() * 4) + 2) * 100;
+                    const rate = [10, 15, 20, 25][Math.floor(Math.random() * 4)];
+                    const factor = (1 + rate / 100).toFixed(2);
+                    return {
+                        concept: "Exponential Growth",
+                        passage: "",
+                        question: `A sample starts at ${init} units and grows by ${rate}% each hour. Which equation models the amount A after t hours?`,
+                        options: [`A = ${init}(${factor})^t`, `A = ${init}(${(rate / 100).toFixed(2)})^t`, `A = ${init} + ${rate}t`, `A = ${init}(1 + ${rate})^t`],
+                        correctIndex: 0,
+                        hint: `Exponential growth uses A = initial × (1 + r)^t.`,
+                        explanation: `Convert ${rate}% to ${(rate / 100).toFixed(2)} and add 1 to get a growth factor of ${factor}: A = ${init}(${factor})^t.`
+                    };
+                },
+                () => {
+                    const base = Math.floor(Math.random() * 10) + 10;
+                    return {
+                        concept: "Data & Statistics",
+                        passage: `Set A: {${base}, ${base + 2}, ${base + 4}, ${base + 6}, ${base + 8}}\nSet B: {${base}, ${base + 2}, ${base + 4}, ${base + 6}, ${base + 50}}`,
+                        question: `Which statement accurately compares Set A and Set B?`,
+                        options: [
+                            `Both sets have the exact same median (${base + 4}), while Set B has a higher mean.`,
+                            `Both the mean and median of Set B are higher than Set A.`,
+                            `Set A has a greater median than Set B.`,
+                            `Both sets have the exact same standard deviation.`
+                        ],
+                        correctIndex: 0,
+                        hint: `The median is the middle (3rd) value in an ordered list of 5 numbers.`,
+                        explanation: `The middle number in both ordered 5-item sets is ${base + 4}, so the medians are identical. The outlier ${base + 50} raises Set B's mean.`
+                    };
+                }
+            ];
+
+            const out = [];
+            for (let i = 0; i < count; i++) {
+                const item = builders[i % builders.length]();
+                item.concept = `${examType} • ${item.concept}`;
+                out.push(item);
+            }
+            return out;
+        }
+
+        function synthesizeQuestionsFromNotes(notesText, count, examType, subject) {
+            const lines = notesText.split(/\n+/).map(l => l.replace(/^[-*•\d.)]+\s*/, '').trim()).filter(l => l.length > 15);
+            if (!lines.length) return [];
+            const results = [];
+            for (let i = 0; i < count; i++) {
+                const line = lines[i % lines.length];
+                const colon = line.indexOf(':');
+                let term = subject;
+                let detail = line;
+                if (colon > 2 && colon < 45) {
+                    term = line.slice(0, colon).trim();
+                    detail = line.slice(colon + 1).trim();
+                }
+                results.push({
+                    concept: `Notes Check: ${term.slice(0, 28)}`,
+                    passage: `From Your Notes:\n"${line}"`,
+                    question: `According to your notes on ${term}, which conclusion is accurate?`,
+                    options: [
+                        detail.charAt(0).toUpperCase() + detail.slice(1),
+                        `It occurs independently without any of the inputs or structures listed.`,
+                        `It produces the exact opposite outcome described in your notes.`,
+                        `It only applies when the primary process is completely halted.`
+                    ],
+                    correctIndex: 0,
+                    hint: `Compare each choice directly against the relationship in your note excerpt.`,
+                    explanation: `Your notes specifically state: "${term}: ${detail}". The other choices contradict your recorded notes.`
+                });
+            }
+            return results;
+        }
+
+        function getCurriculumQuestionsBySubject(subject, examType) {
+            const s = subject.toLowerCase();
+            const banks = {
+                bio: [
+                    {
+                        concept: "Cellular Energetics",
+                        passage: "",
+                        question: "Where do the light-dependent reactions of photosynthesis take place?",
+                        options: ["Thylakoid membranes of the chloroplast", "Stroma of the chloroplast", "Mitochondrial matrix", "Cytoplasm"],
+                        correctIndex: 0,
+                        hint: "Chlorophyll molecules are embedded in stacked membrane discs inside chloroplasts.",
+                        explanation: "Light-dependent reactions happen in the thylakoid membranes, splitting water to release O₂ and producing ATP and NADPH for the Calvin cycle in the stroma."
+                    },
+                    {
+                        concept: "Cellular Respiration",
+                        passage: "",
+                        question: "What is the primary role of oxygen (O₂) in aerobic cellular respiration?",
+                        options: ["Final electron acceptor in the electron transport chain", "Reactant that splits glucose during glycolysis", "Enzyme catalyst in the Krebs cycle", "Primary carbon source for ATP synthesis"],
+                        correctIndex: 0,
+                        hint: "Consider what happens at the end of the Electron Transport Chain.",
+                        explanation: "Oxygen accepts electrons at the end of the electron transport chain (forming H₂O), allowing ~32–34 ATP to be generated."
+                    },
+                    {
+                        concept: "DNA & Cell Division",
+                        passage: "",
+                        question: "Which enzyme unwinds the DNA double helix prior to replication?",
+                        options: ["DNA helicase", "DNA polymerase", "DNA ligase", "RNA polymerase"],
+                        correctIndex: 0,
+                        hint: "Think of the enzyme that breaks hydrogen bonds between base pairs.",
+                        explanation: "DNA helicase unzips the double helix at the replication fork; DNA polymerase adds complementary nucleotides."
+                    }
+                ],
+                chem: [
+                    {
+                        concept: "Periodic Trends",
+                        passage: "",
+                        question: "Moving from left to right across a period on the periodic table, atomic radius _______ and electronegativity _______.",
+                        options: ["decreases; increases", "increases; decreases", "decreases; decreases", "increases; increases"],
+                        correctIndex: 0,
+                        hint: "Additional protons pull valence electrons closer within the same energy level.",
+                        explanation: "Increasing nuclear charge across a period pulls electrons tighter (smaller radius) and attracts bonding electrons more strongly (higher electronegativity)."
+                    },
+                    {
+                        concept: "Chemical Bonding",
+                        passage: "",
+                        question: "Which type of bond is formed when electrons are transferred from a metal atom to a nonmetal atom?",
+                        options: ["Ionic bond", "Nonpolar covalent bond", "Metallic bond", "Hydrogen bond"],
+                        correctIndex: 0,
+                        hint: "Oppositely charged cations and anions attract each other.",
+                        explanation: "Metals lose electrons to form cations and nonmetals gain electrons to form anions, creating an electrostatic ionic bond."
+                    }
+                ],
+                phys: [
+                    {
+                        concept: "Newton's Laws of Motion",
+                        passage: "",
+                        question: "If the net external force acting on an object is doubled while its mass remains constant, its acceleration will:",
+                        options: ["Double", "Halve", "Quadruple", "Remain unchanged"],
+                        correctIndex: 0,
+                        hint: "Apply Newton's Second Law: F_net = m × a.",
+                        explanation: "Since a = F_net / m, doubling F_net with constant mass m directly doubles the acceleration a."
+                    }
+                ],
+                reading: [
+                    {
+                        concept: "Logical Transitions",
+                        passage: "Many coastal cities planted mangrove forests expecting only reduced wave erosion. _______ marine ecologists soon documented a dramatic rebound in juvenile fish populations sheltered by the tangled roots.",
+                        question: "Which choice completes the text with the most logical transition?",
+                        options: ["Moreover,", "Conversely,", "Regardless,", "Instead,"],
+                        correctIndex: 0,
+                        hint: "The second sentence adds a positive outcome on top of the first.",
+                        explanation: "'Moreover,' adds an additional benefit to the erosion control mentioned in the first sentence. The other choices signal contrast."
+                    },
+                    {
+                        concept: "Subject-Verb Agreement",
+                        passage: "The collection of rare astronomical manuscripts, donated to the university library last autumn, _______ scheduled for public exhibition next month.",
+                        question: "Which choice conforms to Standard English conventions?",
+                        options: ["is", "are", "were", "have been"],
+                        correctIndex: 0,
+                        hint: "The core subject is the singular noun 'collection', not 'manuscripts'.",
+                        explanation: "The singular subject 'collection' requires the singular verb 'is'."
+                    },
+                    {
+                        concept: "Words in Context",
+                        passage: "Far from being _______, the architect's blueprints accounted for every structural load, wind shear pattern, and drainage angle.",
+                        question: "Which choice completes the text with the most logical and precise word?",
+                        options: ["haphazard", "meticulous", "exhaustive", "systematic"],
+                        correctIndex: 0,
+                        hint: "Look for an antonym to 'accounted for every structural load...'.",
+                        explanation: "'Haphazard' means lacking organization or planning, which contrasts with 'Far from being... accounted for every detail'."
+                    }
+                ],
+                history: [
+                    {
+                        concept: "U.S. Constitution",
+                        passage: "",
+                        question: "Which constitutional principle divides power between the federal government and state governments?",
+                        options: ["Federalism", "Judicial review", "Popular sovereignty", "Separation of church and state"],
+                        correctIndex: 0,
+                        hint: "Reflected in the Tenth Amendment reserving undelegated powers to the states.",
+                        explanation: "Federalism divides authority between the national government and state governments."
+                    },
+                    {
+                        concept: "Reconstruction Amendments",
+                        passage: "",
+                        question: "Which amendment guaranteed birthright citizenship and equal protection under the law?",
+                        options: ["Fourteenth Amendment", "Thirteenth Amendment", "Fifteenth Amendment", "Nineteenth Amendment"],
+                        correctIndex: 0,
+                        hint: "13th = Abolition, 14th = Citizenship & Equal Protection, 15th = Voting.",
+                        explanation: "Ratified in 1868, the 14th Amendment established birthright citizenship and the Equal Protection Clause."
+                    }
+                ],
+                cs: [
+                    {
+                        concept: "Algorithms & Complexity",
+                        passage: "",
+                        question: "What is the primary requirement for performing a binary search on a list of elements?",
+                        options: ["The list must be sorted.", "The list must contain only integers.", "The list length must be a power of 2.", "The list must contain no duplicate values."],
+                        correctIndex: 0,
+                        hint: "Binary search eliminates half the remaining elements by comparing to the middle element.",
+                        explanation: "Binary search relies on order to decide whether to search the left or right half, so the list must be sorted."
+                    }
+                ],
+                lang: [
+                    {
+                        concept: "Verb Conjugation & Context",
+                        passage: "",
+                        question: "In Spanish, which verb is used to express temporary conditions, emotions, or locations ('Estamos en la biblioteca')?",
+                        options: ["Estar", "Ser", "Tener", "Hacer"],
+                        correctIndex: 0,
+                        hint: "Remember: 'How you feel and where you are, always use the verb _____.'",
+                        explanation: "'Estar' is used for location and temporary states/conditions, whereas 'Ser' is used for permanent traits, origin, and identity."
+                    }
+                ]
+            };
+
+            if (s.includes('bio') || s.includes('earth')) return banks.bio;
+            if (s.includes('chem')) return banks.chem;
+            if (s.includes('phys')) return banks.phys;
+            if (s.includes('read') || s.includes('english') || s.includes('grammar')) return banks.reading;
+            if (s.includes('hist') || s.includes('civics') || s.includes('psych')) return banks.history;
+            if (s.includes('computer')) return banks.cs;
+            if (s.includes('spanish') || s.includes('french')) return banks.lang;
+
+            return [...banks.bio.slice(0, 1), ...banks.reading.slice(0, 1), ...banks.history.slice(0, 1)];
+        }
+
+        function buildQuizQuestionsLocally({ subject, customTopic, notesText, qCount, examType }) {
+            // 1. Custom Admin Questions matching subject/exam come first
+            const adminMatches = state.admin.customQuestions.filter(q => q.subject === subject || q.exam === examType);
+            let pool = [...adminMatches];
+
+            // 2. Pasted notes questions
+            if (notesText && notesText.length > 20) {
+                pool = pool.concat(synthesizeQuestionsFromNotes(notesText, qCount, examType, subject));
+            }
+
+            // 3. Subject-specific questions
+            const lower = subject.toLowerCase();
+            if (lower.includes('math') || lower.includes('algebra') || lower.includes('geom') || lower.includes('calc') || lower.includes('stat')) {
+                pool = pool.concat(generateDynamicMathPool(qCount, examType));
+            } else {
+                const subBank = getCurriculumQuestionsBySubject(subject, examType);
+                while (pool.length < qCount) {
+                    pool = pool.concat(subBank);
+                }
+            }
+
+            return pool.slice(0, qCount).map(q => ({
+                ...q,
+                concept: customTopic ? `${customTopic} • ${q.concept}` : q.concept
+            }));
+        }
+
+        // =====================================================================
+        // 5. SESSION LAUNCHER (QUIZ, FLASHCARDS, 1-PAGE GUIDE)
+        // =====================================================================
+        async function generateStudySession(mode, overrideTopic = null) {
+            const subject = document.getElementById('subject-select').value;
+            const customTopic = overrideTopic || document.getElementById('topic-input').value.trim();
+            const notesText = document.getElementById('notes-text-input').value.trim();
+            const qCount = parseInt(document.getElementById('question-count').value, 10);
+            const difficulty = document.getElementById('difficulty-select').value;
+            const hasImage = Boolean(state.uploadedImageBase64);
+
+            ['setup', 'quiz', 'flashcards', 'cheatsheet'].forEach(t => document.getElementById(`tab-${t}`).classList.add('hidden'));
+            const loading = document.getElementById('loading-panel');
+            loading.classList.remove('hidden');
+
+            const titles = {
+                quiz: hasImage ? 'Scanning Notes & Generating Questions...' : `Building ${state.examType} ${subject} Practice Test...`,
+                flashcards: 'Creating Active Recall Flashcards...',
+                cheatsheet: 'Synthesizing 1-Page Study Guide...'
+            };
+            document.getElementById('loading-title').textContent = titles[mode];
+
+            await new Promise(r => setTimeout(r, 260));
+
+            if (mode === 'quiz') {
+                let questions = null;
+                if (state.admin.customApiKey || apiKey) {
+                    const prompt = `Generate ${qCount} ${state.examType} multiple-choice questions on ${subject} (${customTopic || 'core concepts'}, ${difficulty}) in JSON: {"questions":[{"concept":"","passage":"","question":"","options":["","","",""],"correctIndex":0,"hint":"","explanation":""}]}\n${notesText ? 'Notes:\n' + notesText : ''}`;
+                    const parts = [{ text: prompt }];
+                    if (hasImage) parts.push({ inlineData: { mimeType: state.uploadedImageMimeType, data: state.uploadedImageBase64 } });
+                    const raw = await callGeminiAPI({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: "application/json" } });
+                    const parsed = extractJsonSafely(raw);
+                    if (parsed?.questions?.length) questions = parsed.questions;
+                }
+
+                if (!questions) {
+                    questions = buildQuizQuestionsLocally({ subject, customTopic, notesText, qCount, examType: state.examType });
+                }
+
+                state.quiz.questions = questions;
+                state.quiz.currentIndex = 0;
+                state.quiz.userAnswers = {};
+                state.quiz.secondsElapsed = 0;
+                state.quiz.isTimed = document.getElementById('timer-mode').value === 'timed';
+                state.quiz.secondsRemaining = questions.length * 75;
+
+                document.getElementById('quiz-badge-exam').textContent = state.examType;
+                document.getElementById('quiz-badge-subject').textContent = customTopic || subject;
+                document.getElementById('q-total-num').textContent = questions.length;
+                document.getElementById('q-score-num').textContent = '0';
+
+                document.getElementById('quiz-empty-state').classList.add('hidden');
+                document.getElementById('quiz-results-panel').classList.add('hidden');
+                document.getElementById('quiz-workspace').classList.remove('hidden');
+
+                startQuizTimer();
+                renderCurrentQuestion();
+                loading.classList.add('hidden');
+                switchTab('quiz');
+            } else if (mode === 'flashcards') {
+                await buildFlashcardDeck({ subject, customTopic, notesText, hasImage });
+                loading.classList.add('hidden');
+                switchTab('flashcards');
+            } else if (mode === 'cheatsheet') {
+                await buildCheatSheet({ subject, customTopic, notesText, hasImage });
+                loading.classList.add('hidden');
+                switchTab('cheatsheet');
+            }
+        }
+
+        // =====================================================================
+        // 6. QUIZ INTERACTION & RENDERING
+        // =====================================================================
+        function startQuizTimer() {
+            if (state.quiz.timerInterval) clearInterval(state.quiz.timerInterval);
+            const box = document.getElementById('quiz-timer-box');
+            const disp = document.getElementById('quiz-timer-display');
+            box.classList.toggle('hidden', !state.quiz.isTimed);
+
+            state.quiz.timerInterval = setInterval(() => {
+                state.quiz.secondsElapsed++;
+                if (state.quiz.isTimed) {
+                    state.quiz.secondsRemaining--;
+                    if (state.quiz.secondsRemaining <= 0) {
+                        clearInterval(state.quiz.timerInterval);
+                        showToast('Time is up! Showing results.');
+                        finishQuiz();
+                        return;
+                    }
+                    const m = String(Math.floor(state.quiz.secondsRemaining / 60)).padStart(2, '0');
+                    const s = String(state.quiz.secondsRemaining % 60).padStart(2, '0');
+                    disp.textContent = `${m}:${s}`;
+                }
+            }, 1000);
+        }
+
+        function renderCurrentQuestion() {
+            const idx = state.quiz.currentIndex;
+            const q = state.quiz.questions[idx];
+            const total = state.quiz.questions.length;
+            const userChoice = state.quiz.userAnswers[idx];
+            const isAnswered = userChoice !== undefined;
+
+            document.getElementById('q-current-num').textContent = idx + 1;
+            document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+            document.getElementById('q-concept-tag').textContent = `Concept: ${q.concept}`;
+
+            const passageBox = document.getElementById('q-passage-box');
+            if (q.passage && q.passage.trim()) {
+                passageBox.textContent = q.passage;
+                passageBox.classList.remove('hidden');
+            } else {
+                passageBox.classList.add('hidden');
+            }
+
+            document.getElementById('q-stem').textContent = q.question;
+            document.getElementById('q-hint-box').classList.add('hidden');
+            document.getElementById('q-hint-text').textContent = q.hint;
+            document.getElementById('q-eli5-box').classList.add('hidden');
+
+            const list = document.getElementById('q-options-list');
+            list.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = isAnswered;
+                btn.className = 'option-btn';
+
+                if (isAnswered) {
+                    if (optIdx === q.correctIndex) btn.classList.add('correct');
+                    else if (optIdx === userChoice) btn.classList.add('wrong');
+                    else btn.classList.add('dimmed');
+                }
+
+                btn.innerHTML = `
+                    <span class="option-letter">${letters[optIdx]}</span>
+                    <span style="flex:1;">${escapeHtml(optText)}</span>
+                `;
+                if (!isAnswered) btn.onclick = () => selectAnswer(optIdx);
+                list.appendChild(btn);
+            });
+
+            const expBox = document.getElementById('q-explanation-box');
+            if (isAnswered) {
+                const isCorrect = userChoice === q.correctIndex;
+                const badge = document.getElementById('q-result-badge');
+                badge.textContent = isCorrect ? 'Correct! +1 Mastery' : `Incorrect — Answer is ${letters[q.correctIndex]}`;
+                badge.className = `badge ${isCorrect ? 'badge-emerald' : 'badge-rose'}`;
+                document.getElementById('q-explanation-text').innerHTML = escapeHtml(q.explanation).replace(/\n/g, '<br>');
+                expBox.classList.remove('hidden');
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            document.getElementById('btn-next-q').textContent = idx === total - 1 ? 'Finish & View Breakdown' : 'Next Question';
+        }
+
+        function selectAnswer(optIdx) {
+            const idx = state.quiz.currentIndex;
+            if (state.quiz.userAnswers[idx] !== undefined) return;
+            state.quiz.userAnswers[idx] = optIdx;
+
+            const q = state.quiz.questions[idx];
+            const isCorrect = optIdx === q.correctIndex;
+
+            let score = 0;
+            Object.entries(state.quiz.userAnswers).forEach(([k, v]) => {
+                if (v === state.quiz.questions[k].correctIndex) score++;
+            });
+            document.getElementById('q-score-num').textContent = score;
+
+            recordQuestionStat(document.getElementById('subject-select').value, isCorrect);
+            renderCurrentQuestion();
+        }
+
+        function toggleHint() {
+            document.getElementById('q-hint-box').classList.toggle('hidden');
+        }
+
+        function explainEvenSimpler() {
+            const q = state.quiz.questions[state.quiz.currentIndex];
+            const box = document.getElementById('q-eli5-box');
+            box.classList.remove('hidden');
+            box.innerHTML = `<strong>Simple Breakdown:</strong> Focus on the core rule in <em>${escapeHtml(q.concept)}</em>: ${escapeHtml(q.hint)} That directly leads to <strong>"${escapeHtml(q.options[q.correctIndex])}"</strong>.`;
+        }
+
+        function generateSimilarQuestion() {
+            const q = state.quiz.questions[state.quiz.currentIndex];
+            const subject = document.getElementById('subject-select').value;
+            const pool = buildQuizQuestionsLocally({ subject, customTopic: q.concept, notesText: '', qCount: 2, examType: state.examType });
+            const clone = pool[pool.length - 1];
+
+            const insertIdx = state.quiz.currentIndex + 1;
+            state.quiz.questions.splice(insertIdx, 0, clone);
+            const shifted = {};
+            Object.entries(state.quiz.userAnswers).forEach(([k, v]) => {
+                const n = parseInt(k, 10);
+                shifted[n >= insertIdx ? n + 1 : n] = v;
+            });
+            state.quiz.userAnswers = shifted;
+            state.quiz.currentIndex = insertIdx;
+            document.getElementById('q-total-num').textContent = state.quiz.questions.length;
+            renderCurrentQuestion();
+            showToast('Added a fresh practice clone!', 'success');
+        }
+
+        function navigateQuestion(delta) {
+            const next = state.quiz.currentIndex + delta;
+            if (next < 0) return;
+            if (next >= state.quiz.questions.length) {
+                finishQuiz();
+                return;
+            }
+            state.quiz.currentIndex = next;
+            renderCurrentQuestion();
+        }
+
+        function finishQuiz() {
+            if (state.quiz.timerInterval) clearInterval(state.quiz.timerInterval);
+            const total = state.quiz.questions.length;
+            let correct = 0;
+            const missed = new Set();
+
+            state.quiz.questions.forEach((q, idx) => {
+                if (state.quiz.userAnswers[idx] === q.correctIndex) correct++;
+                else missed.add(q.concept);
+            });
+
+            const pct = Math.round((correct / total) * 100);
+            const mins = String(Math.floor(state.quiz.secondsElapsed / 60)).padStart(2, '0');
+            const secs = String(state.quiz.secondsElapsed % 60).padStart(2, '0');
+
+            state.stats.quizzesCompleted++;
+            state.stats.activityLog.unshift({
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                exam: state.examType,
+                subject: document.getElementById('subject-select').value,
+                score: `${correct}/${total} (${pct}%)`
+            });
+            if (state.stats.activityLog.length > 25) state.stats.activityLog.pop();
+            localStorage.setItem('apex_prep_stats', JSON.stringify(state.stats));
+
+            document.getElementById('res-score-pct').textContent = `${pct}%`;
+            document.getElementById('res-correct-count').textContent = `${correct}/${total}`;
+            document.getElementById('res-time-taken').textContent = `${mins}:${secs}`;
+
+            const weakBox = document.getElementById('weak-spots-container');
+            const weakList = document.getElementById('weak-spots-list');
+            const drillBtn = document.getElementById('btn-drill-weak');
+
+            if (missed.size > 0) {
+                weakList.innerHTML = Array.from(missed).map(c => `<li><strong>${escapeHtml(c)}</strong></li>`).join('');
+                weakBox.classList.remove('hidden');
+                drillBtn.classList.remove('hidden');
+                drillBtn.dataset.topics = Array.from(missed).join(', ');
+            } else {
+                weakBox.classList.add('hidden');
+                drillBtn.classList.add('hidden');
+            }
+
+            document.getElementById('quiz-workspace').classList.add('hidden');
+            document.getElementById('quiz-results-panel').classList.remove('hidden');
+        }
+
+        function drillWeakSpots() {
+            const topics = document.getElementById('btn-drill-weak').dataset.topics;
+            if (topics) generateStudySession('quiz', `Drill: ${topics}`);
+        }
+
+        // =====================================================================
+        // 7. FLASHCARDS & 1-PAGE GUIDE
+        // =====================================================================
+        async function buildFlashcardDeck({ subject, customTopic, notesText }) {
+            let cards = [];
+            if (notesText && notesText.length > 20) {
+                notesText.split(/\n+/).filter(l => l.trim().length > 10).forEach(line => {
+                    const parts = line.split(':');
+                    if (parts.length >= 2) {
+                        cards.push({
+                            front: parts[0].replace(/^[-*•\d.)]+\s*/, '').trim(),
+                            back: parts.slice(1).join(':').trim(),
+                            hook: "Synthesized directly from your notes"
+                        });
+                    }
+                });
+            }
+
+            if (cards.length < 3) {
+                cards = cards.concat([
+                    { front: `${state.examType} • Quadratic Discriminant (b² - 4ac)`, back: "> 0: 2 real roots | = 0: 1 real root | < 0: 0 real (2 complex) roots.", hook: "Check discriminant before factoring!" },
+                    { front: "Photosynthesis vs. Cellular Respiration", back: "Photosynthesis (Chloroplasts): 6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂. Respiration (Mitochondria) is the reverse.", hook: "Plants build glucose; Mitochondria burn it for ATP." },
+                    { front: "SAT/PSAT Semicolon & Period Rule", back: "A semicolon (;) and a period (.) both separate two complete independent clauses.", hook: "If a period fits, a semicolon fits." },
+                    { front: "13th, 14th & 15th Amendments (US/VA History)", back: "13th: Abolished slavery. 14th: Birthright citizenship & equal protection. 15th: Male voting rights.", hook: "Free Citizens Vote (13-14-15)." },
+                    { front: "Exponential Growth vs. Decay", back: "y = a(1 + r)^t for growth; y = a(1 - r)^t for decay (r in decimal form).", hook: "Convert % to decimal first." },
+                    { front: "Periodic Table Trends (Left → Right)", back: "Atomic radius decreases; Electronegativity and ionization energy increase.", hook: "More protons pull electrons tighter." }
+                ]);
+            }
+
+            state.flashcards.cards = cards;
+            state.flashcards.currentIndex = 0;
+            state.flashcards.isFlipped = false;
+            state.flashcards.status = {};
+
+            document.getElementById('fc-empty-state').classList.add('hidden');
+            document.getElementById('fc-workspace').classList.remove('hidden');
+            updateFlashcardTally();
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const deck = state.flashcards.cards;
+            if (!deck.length) return;
+            const idx = state.flashcards.currentIndex;
+            const card = deck[idx];
+            const box = document.getElementById('fc-card-box');
+            const label = document.getElementById('fc-side-label');
+            const text = document.getElementById('fc-main-text');
+            const hook = document.getElementById('fc-memory-hook');
+
+            document.getElementById('fc-index').textContent = idx + 1;
+            document.getElementById('fc-total').textContent = deck.length;
+
+            if (state.flashcards.isFlipped) {
+                box.classList.add('flipped');
+                label.textContent = 'Back • Answer & Memory Hook';
+                text.textContent = card.back;
+                hook.textContent = `Exam Hook: ${card.hook}`;
+                hook.classList.remove('hidden');
+            } else {
+                box.classList.remove('flipped');
+                label.textContent = 'Front • Term / Prompt';
+                text.textContent = card.front;
+                hook.classList.add('hidden');
+            }
+        }
+
+        function flipFlashcard() {
+            state.flashcards.isFlipped = !state.flashcards.isFlipped;
+            renderFlashcard();
+        }
+
+        function navigateFlashcard(delta) {
+            const len = state.flashcards.cards.length;
+            if (!len) return;
+            state.flashcards.isFlipped = false;
+            state.flashcards.currentIndex = (state.flashcards.currentIndex + delta + len) % len;
+            renderFlashcard();
+        }
+
+        function markFlashcardStatus(status) {
+            state.flashcards.status[state.flashcards.currentIndex] = status;
+            updateFlashcardTally();
+            navigateFlashcard(1);
+        }
+
+        function updateFlashcardTally() {
+            const vals = Object.values(state.flashcards.status);
+            const known = vals.filter(v => v === 'known').length;
+            const learning = vals.filter(v => v === 'learning').length;
+            document.getElementById('fc-mastery-tally').textContent = `Got It: ${known} • Learning: ${learning}`;
+        }
+
+        async function buildCheatSheet({ subject, customTopic, notesText }) {
+            const noteBullets = notesText
+                ? notesText.split(/\n+/).map(l => l.trim()).filter(l => l.length > 8).slice(0, 5)
+                : [`Core ${subject} principles, definitions, and cause-effect relationships.`, `Standardized ${state.examType} distractor patterns and pacing checkpoints.`];
+
+            const sheet = {
+                title: `${state.examType} • ${customTopic || subject} 1-Page Study Guide`,
+                sections: [
+                    {
+                        heading: "1. Core Rules & Must-Know Formulas",
+                        bullets: [
+                            "Verify what the question asks for (e.g., 2x vs. x) before selecting an answer.",
+                            "Linear slope m = (y₂ - y₁)/(x₂ - x₁); Vertex form y = a(x - h)² + k.",
+                            "Eliminate reading choices containing extreme words ('always', 'never', 'only')."
+                        ]
+                    },
+                    {
+                        heading: "2. High-Yield Unit Takeaways",
+                        bullets: noteBullets
+                    },
+                    {
+                        heading: "3. Common Exam Traps to Avoid",
+                        bullets: [
+                            "Distributing negative signs improperly across parentheses.",
+                            "Confusing correlation with causation in experimental data tables.",
+                            "Spending over 90 seconds on a single question—flag, guess, and move on."
+                        ]
+                    },
+                    {
+                        heading: "4. 30-Second Execution Checklist",
+                        bullets: [
+                            "Read the final question stem first on long passages.",
+                            "Plug answer choices back into equations when algebra gets complex.",
+                            "Double-check units (minutes vs. hours, % vs. decimal)."
+                        ]
+                    }
+                ]
+            };
+
+            state.cheatSheet = sheet;
+            document.getElementById('cs-title').textContent = sheet.title;
+            const container = document.getElementById('cs-content');
+            const colors = ['#6366f1', '#10b981', '#f59e0b', '#8b5cf6'];
+            container.innerHTML = sheet.sections.map((sec, i) => `
+                <div class="cs-section-card" style="border-top-color:${colors[i % colors.length]};">
+                    <h3>${escapeHtml(sec.heading)}</h3>
+                    <ul>${sec.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+                </div>
+            `).join('');
+
+            document.getElementById('cs-empty-state').classList.add('hidden');
+            document.getElementById('cs-workspace').classList.remove('hidden');
+        }
+
+        function copyCheatSheet() {
+            if (!state.cheatSheet) return;
+            let text = `${state.cheatSheet.title}\n\n`;
+            state.cheatSheet.sections.forEach(s => {
+                text += `${s.heading}\n` + s.bullets.map(b => `- ${b}`).join('\n') + '\n\n';
+            });
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Study guide copied to clipboard!', 'success');
+        }
+
+        // =====================================================================
+        // 8. ADMIN PORTAL
+        // =====================================================================
+        function openAdminPortal() {
+            if (state.isAdminAuthenticated) {
+                openAdminDashboard();
+            } else {
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-pin-feedback').classList.add('hidden');
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('admin-pin-input').focus(), 40);
+            }
+        }
+
+        function closeAdminLogin() { document.getElementById('admin-login-modal').classList.add('hidden'); }
+
+        function submitAdminPin(e) {
+            e.preventDefault();
+            if (document.getElementById('admin-pin-input').value.trim() === state.admin.pin) {
+                state.isAdminAuthenticated = true;
+                closeAdminLogin();
+                openAdminDashboard();
+                showToast('Admin Portal unlocked!', 'success');
+            } else {
+                document.getElementById('admin-pin-feedback').classList.remove('hidden');
+            }
+        }
+
+        function lockAdminPortal() {
+            state.isAdminAuthenticated = false;
+            closeAdminDashboard();
+            showToast('Admin Portal locked.');
+        }
+
+        function openAdminDashboard() {
+            refreshAdminDashboardData();
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+        }
+
+        function closeAdminDashboard() { document.getElementById('admin-dashboard-modal').classList.add('hidden'); }
+
+        function switchAdminTab(tab) {
+            ['overview', 'questions', 'announcements', 'settings'].forEach(t => {
+                document.getElementById(`admin-view-${t}`).classList.add('hidden');
+                document.getElementById(`admin-tab-btn-${t}`).classList.remove('active');
+            });
+            document.getElementById(`admin-view-${tab}`).classList.remove('hidden');
+            document.getElementById(`admin-tab-btn-${tab}`).classList.add('active');
+        }
+
+        function refreshAdminDashboardData() {
+            const totalQ = state.stats.total || 0;
+            const correctQ = state.stats.correct || 0;
+            const acc = totalQ > 0 ? Math.round((correctQ / totalQ) * 100) : 0;
+
+            document.getElementById('adm-stat-quizzes').textContent = state.stats.quizzesCompleted || 0;
+            document.getElementById('adm-stat-questions').textContent = totalQ;
+            document.getElementById('adm-stat-accuracy').textContent = `${acc}%`;
+            document.getElementById('adm-stat-custom').textContent = state.admin.customQuestions.length;
+            document.getElementById('admin-q-count-badge').textContent = state.admin.customQuestions.length;
+
+            const bars = document.getElementById('adm-subject-bars');
+            const entries = Object.entries(state.stats.subjects || {});
+            bars.innerHTML = entries.length === 0
+                ? '<div style="color:var(--text-muted);">No student quiz data recorded yet.</div>'
+                : entries.map(([subj, d]) => {
+                    const p = Math.round((d.correct / d.total) * 100);
+                    return `<div><div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px;"><span>${escapeHtml(subj)}</span><span>${p}% (${d.correct}/${d.total})</span></div><div class="progress-track" style="margin:0;"><div class="progress-fill" style="width:${p}%;background:${p >= 75 ? 'var(--emerald)' : 'var(--accent)'};"></div></div></div>`;
+                }).join('');
+
+            const log = document.getElementById('adm-activity-log');
+            log.innerHTML = (!state.stats.activityLog || !state.stats.activityLog.length)
+                ? '<div style="color:var(--text-muted);">Completed practice tests appear here.</div>'
+                : state.stats.activityLog.map(item => `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-color);"><div><strong>${escapeHtml(item.exam)}</strong> • ${escapeHtml(item.subject)} <span style="color:var(--text-muted);font-size:0.72rem;">(${escapeHtml(item.timestamp)})</span></div><strong style="color:var(--emerald);">${escapeHtml(item.score)}</strong></div>`).join('');
+
+            renderAdminCustomQuestionsList();
+            document.getElementById('adm-announcement-input').value = state.admin.announcement.text || '';
+            document.getElementById('adm-countdown-label').value = state.admin.announcement.label || '';
+            document.getElementById('adm-countdown-date').value = state.admin.announcement.date || '';
+            document.getElementById('adm-api-key-input').value = state.admin.customApiKey || '';
+        }
+
+        function saveAdminQuestion(e) {
+            e.preventDefault();
+            const editId = document.getElementById('adm-edit-q-id').value;
+            const qObj = {
+                id: editId || 'cq_' + Date.now(),
+                exam: document.getElementById('adm-q-exam').value,
+                subject: document.getElementById('adm-q-subject').value,
+                concept: document.getElementById('adm-q-concept').value.trim(),
+                passage: "",
+                question: document.getElementById('adm-q-stem').value.trim(),
+                options: [
+                    document.getElementById('adm-q-opt0').value.trim(),
+                    document.getElementById('adm-q-opt1').value.trim(),
+                    document.getElementById('adm-q-opt2').value.trim(),
+                    document.getElementById('adm-q-opt3').value.trim()
+                ],
+                correctIndex: parseInt(document.getElementById('adm-q-correct').value, 10),
+                hint: document.getElementById('adm-q-hint').value.trim(),
+                explanation: document.getElementById('adm-q-explanation').value.trim()
+            };
+
+            if (editId) {
+                const idx = state.admin.customQuestions.findIndex(q => q.id === editId);
+                if (idx !== -1) state.admin.customQuestions[idx] = qObj;
+            } else {
+                state.admin.customQuestions.unshift(qObj);
+            }
+            localStorage.setItem('apex_admin_questions', JSON.stringify(state.admin.customQuestions));
+            resetAdminQuestionForm();
+            refreshAdminDashboardData();
+            showToast('Custom question saved!', 'success');
+        }
+
+        function editAdminQuestion(id) {
+            const q = state.admin.customQuestions.find(item => item.id === id);
+            if (!q) return;
+            document.getElementById('adm-edit-q-id').value = q.id;
+            document.getElementById('adm-q-form-title').textContent = 'Editing Custom Question';
+            document.getElementById('adm-q-exam').value = q.exam;
+            document.getElementById('adm-q-subject').value = q.subject;
+            document.getElementById('adm-q-concept').value = q.concept;
+            document.getElementById('adm-q-stem').value = q.question;
+            document.getElementById('adm-q-opt0').value = q.options[0];
+            document.getElementById('adm-q-opt1').value = q.options[1];
+            document.getElementById('adm-q-opt2').value = q.options[2];
+            document.getElementById('adm-q-opt3').value = q.options[3];
+            document.getElementById('adm-q-correct').value = String(q.correctIndex);
+            document.getElementById('adm-q-hint').value = q.hint;
+            document.getElementById('adm-q-explanation').value = q.explanation;
+        }
+
+        function deleteAdminQuestion(id) {
+            state.admin.customQuestions = state.admin.customQuestions.filter(q => q.id !== id);
+            localStorage.setItem('apex_admin_questions', JSON.stringify(state.admin.customQuestions));
+            refreshAdminDashboardData();
+            showToast('Question deleted.');
+        }
+
+        function resetAdminQuestionForm() {
+            document.getElementById('adm-question-form').reset();
+            document.getElementById('adm-edit-q-id').value = '';
+            document.getElementById('adm-q-form-title').textContent = 'Add Custom Exam Question';
+        }
+
+        function renderAdminCustomQuestionsList() {
+            const box = document.getElementById('adm-custom-questions-list');
+            if (!state.admin.customQuestions.length) {
+                box.innerHTML = '<div style="font-size:0.8rem;color:var(--text-muted);">No custom questions added yet.</div>';
+                return;
+            }
+            const letters = ['A', 'B', 'C', 'D'];
+            box.innerHTML = state.admin.customQuestions.map(q => `
+                <div class="card" style="background:var(--bg-input);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;">
+                    <div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                            <span class="badge badge-indigo">${escapeHtml(q.exam)}</span>
+                            <span class="badge badge-neutral">${escapeHtml(q.subject)}</span>
+                        </div>
+                        <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(q.question)}</div>
+                        <div style="font-size:0.76rem;color:var(--emerald);margin-top:2px;">Correct: ${letters[q.correctIndex]}) ${escapeHtml(q.options[q.correctIndex])}</div>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn-secondary" onclick="editAdminQuestion('${q.id}')">Edit</button>
+                        <button type="button" class="btn-secondary" style="color:var(--rose);" onclick="deleteAdminQuestion('${q.id}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportCustomQuestionsJson() {
+            const blob = new Blob([JSON.stringify(state.admin.customQuestions, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'apex_prep_questions.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Question bank exported!', 'success');
+        }
+
+        function importCustomQuestionsJson(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const arr = JSON.parse(ev.target.result);
+                    if (Array.isArray(arr)) {
+                        state.admin.customQuestions = [...arr, ...state.admin.customQuestions];
+                        localStorage.setItem('apex_admin_questions', JSON.stringify(state.admin.customQuestions));
+                        refreshAdminDashboardData();
+                        showToast(`Imported ${arr.length} questions!`, 'success');
+                    }
+                } catch (_) { showToast('Invalid JSON file.'); }
+            };
+            reader.readAsText(file);
+        }
+
+        function saveAnnouncementSettings() {
+            state.admin.announcement = {
+                text: document.getElementById('adm-announcement-input').value.trim(),
+                label: document.getElementById('adm-countdown-label').value.trim(),
+                date: document.getElementById('adm-countdown-date').value
+            };
+            localStorage.setItem('apex_admin_announcement', JSON.stringify(state.admin.announcement));
+            renderLiveAnnouncementBanner();
+            showToast('Live banner published!', 'success');
+        }
+
+        function clearAnnouncementSettings() {
+            state.admin.announcement = { text: '', label: '', date: '' };
+            localStorage.setItem('apex_admin_announcement', JSON.stringify(state.admin.announcement));
+            document.getElementById('adm-announcement-input').value = '';
+            document.getElementById('adm-countdown-label').value = '';
+            document.getElementById('adm-countdown-date').value = '';
+            renderLiveAnnouncementBanner();
+            showToast('Banner cleared.');
+        }
+
+        function renderLiveAnnouncementBanner() {
+            const bar = document.getElementById('live-announcement-bar');
+            const textEl = document.getElementById('live-announcement-text');
+            const cdBadge = document.getElementById('live-countdown-badge');
+            const cdText = document.getElementById('live-countdown-text');
+            const { text, label, date } = state.admin.announcement;
+
+            if (!text && !date) { bar.classList.add('hidden'); return; }
+            bar.classList.remove('hidden');
+            textEl.textContent = text || `${label || 'Exam'} Countdown Active`;
+
+            if (date) {
+                const days = Math.max(0, Math.ceil((new Date(date + 'T08:00:00') - new Date()) / 86400000));
+                cdText.textContent = `${label || 'Exam'}: ${days}d left`;
+                cdBadge.classList.remove('hidden');
+            } else {
+                cdBadge.classList.add('hidden');
+            }
+        }
+
+        function saveAdminApiKey() {
+            state.admin.customApiKey = document.getElementById('adm-api-key-input').value.trim();
+            localStorage.setItem('apex_admin_apikey', state.admin.customApiKey);
+            showToast('API key saved!', 'success');
+        }
+
+        function clearAdminApiKey() {
+            state.admin.customApiKey = '';
+            localStorage.removeItem('apex_admin_apikey');
+            document.getElementById('adm-api-key-input').value = '';
+            showToast('API key cleared.');
+        }
+
+        function updateAdminPin() {
+            const pin = document.getElementById('adm-new-pin-input').value.trim();
+            if (pin.length < 4) { showToast('PIN must be at least 4 characters.'); return; }
+            state.admin.pin = pin;
+            localStorage.setItem('apex_admin_pin', pin);
+            document.getElementById('adm-new-pin-input').value = '';
+            showToast('Admin PIN updated!', 'success');
+        }
+
+        function resetAllAdminAnalytics() {
+            resetStats();
+            refreshAdminDashboardData();
+        }
+
+        // =====================================================================
+        // 9. PERSISTENT STATS & ESCAPE HELPERS
+        // =====================================================================
+        function recordQuestionStat(subject, isCorrect) {
+            state.stats.total++;
+            if (isCorrect) state.stats.correct++;
+            if (!state.stats.subjects[subject]) state.stats.subjects[subject] = { total: 0, correct: 0 };
+            state.stats.subjects[subject].total++;
+            if (isCorrect) state.stats.subjects[subject].correct++;
+            localStorage.setItem('apex_prep_stats', JSON.stringify(state.stats));
+            updateStatsUI();
+        }
+
+        function updateStatsUI() {
+            const pct = state.stats.total > 0 ? Math.round((state.stats.correct / state.stats.total) * 100) : 0;
+            document.getElementById('header-accuracy').textContent = `${pct}% Mastery`;
+            document.getElementById('modal-total-q').textContent = state.stats.total;
+            document.getElementById('modal-acc-pct').textContent = `${pct}%`;
+
+            const list = document.getElementById('modal-subject-list');
+            const entries = Object.entries(state.stats.subjects || {});
+            list.innerHTML = !entries.length
+                ? '<div style="color:var(--text-muted);">Answer practice questions to build your subject profile.</div>'
+                : entries.map(([subj, d]) => {
+                    const sp = Math.round((d.correct / d.total) * 100);
+                    return `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;background:var(--bg-input);border:1px solid var(--border-color);"><span>${escapeHtml(subj)}</span><strong style="color:${sp >= 75 ? 'var(--emerald)' : 'var(--amber)'};">${sp}% (${d.correct}/${d.total})</strong></div>`;
+                }).join('');
+        }
+
+        function toggleStatsModal() { document.getElementById('stats-modal').classList.toggle('hidden'); }
+
+        function resetStats() {
+            state.stats = { total: 0, correct: 0, quizzesCompleted: 0, subjects: {}, activityLog: [] };
+            localStorage.setItem('apex_prep_stats', JSON.stringify(state.stats));
+            updateStatsUI();
+            showToast('Mastery stats reset.');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
